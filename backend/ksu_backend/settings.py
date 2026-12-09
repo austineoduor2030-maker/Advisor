@@ -147,6 +147,13 @@ if not DEBUG:
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 
 # The browser app lives on another address (localhost:5173 here, your Vercel URL online), so it needs CORS.
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-).split(",")
+CORS_ALLOWED_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    if o.strip()
+] + [
+    "https://ksu-adviser.vercel.app",
+    "https://academic-advisor-ten.vercel.app",
+]
+# Vercel preview/branch addresses of this account, e.g. ksu-adviser-git-main-austine3.vercel.app
+CORS_ALLOWED_ORIGIN_REGEXES = [r"^https://ksu-adviser(-[a-z0-9-]+)?-austine3\.vercel\.app$"]
