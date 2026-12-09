@@ -19,8 +19,8 @@ from .models import (
 from .permissions import CanEnterMarks, IsDecider, IsHod, IsHodOrStaff, IsStaff, IsStudent
 
 
-def bad(message, code=http.HTTP_400_BAD_REQUEST, **extra):
-    return Response({"detail": message, **extra}, status=code)
+def bad(message, status=http.HTTP_400_BAD_REQUEST, **extra):
+    return Response({"detail": message, **extra}, status=status)
 
 
 def number(value, label):
