@@ -4,6 +4,9 @@ set -o errexit
 
 pip install -r requirements.txt
 python manage.py collectstatic --no-input
+if [ "$RESET_DB" = "1" ]; then
+  python manage.py reset_db
+fi
 python manage.py migrate --no-input
 
 # Optional one-time helpers (set these environment variables on Render, then remove them again):
